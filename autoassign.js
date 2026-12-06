@@ -194,7 +194,7 @@ function planAssignment(p) {
       '.aa-tag.arrivalOnly{background:var(--inspection-t);color:var(--inspection-s);}' +
       '.aa-keep{font-size:13px;color:var(--text2);font-weight:600;}' +
       '.aa-note{font-size:15px;color:var(--text2);margin:8px 0 12px;line-height:1.5;}' +
-      '@media(max-width:640px){#aaModal{padding:0;align-items:stretch;}.aa-box{width:100% !important;max-height:100vh;height:100%;border-radius:0 !important;}.aa-body{padding:20px 16px 8px;}#aaOut{padding:0 16px 8px;}.aa-bar{padding:12px 16px calc(12px + env(safe-area-inset-bottom));}.aa-btn.primary{flex:1;min-width:0;white-space:nowrap;padding:0 12px;}.aa-bar .aa-sum{display:none;}.aa-title{font-size:22px;}.aa-metrics{gap:8px;}.aa-metric b{font-size:28px;}}';
+      '@media(max-width:640px){#aaModal{padding:0;align-items:stretch;}.aa-box{width:100% !important;max-height:100vh;height:100%;border-radius:0 !important;}.aa-body{padding:20px 16px 8px;}#aaOut{padding:0 16px 8px;}.aa-bar{padding:12px 16px calc(12px + env(safe-area-inset-bottom));}.aa-btn.primary{flex:1;min-width:0;white-space:nowrap;padding:0 12px;}.aa-bar .aa-sum{display:none;}.aa-title{font-size:22px;}.aa-step span{display:block;margin-top:2px;}.aa-step b{font-size:18px;}.aa-metrics{gap:8px;}.aa-metric b{font-size:28px;}}';
     document.head.appendChild(st);
   }
 
@@ -211,7 +211,7 @@ function planAssignment(p) {
       '<button type="button" class="aa-x" id="aaClose" aria-label="닫기">✕</button></div>' +
       '<div class="aa-step"><i>1</i><div><b>오늘 근무하는 메이드</b> <span>눌러서 선택 · 정비 건수는 비워 두면 자동</span></div></div>' +
       '<div class="aa-maids" id="aaMaids"></div>' +
-      '<div class="aa-step"><i>2</i><div><b>PMS에서 복사한 호수 붙여넣기</b> <span>숫자만 인식 · 띄어쓰기·줄바꿈·쉼표 모두 가능</span></div></div>' +
+      '<div class="aa-step"><i>2</i><div><b>PMS 호수 붙여넣기</b> <span>숫자만 인식 · 띄어쓰기·줄바꿈·쉼표 모두 가능</span></div></div>' +
       '<div class="aa-inputs">' +
       '<div class="aa-field co"><div class="aa-fh"><label for="aaCo">오늘 퇴실<small>청소 + 점검 대상</small></label><span class="aa-count" id="aaCoN">0실</span></div><textarea class="aa-ta" id="aaCo" inputmode="numeric" placeholder="예) 301 302 303"></textarea></div>' +
       '<div class="aa-field ar"><div class="aa-fh"><label for="aaAr">오늘 입실<small>이미 청소된 객실은 검수만</small></label><span class="aa-count" id="aaArN">0실</span></div><textarea class="aa-ta" id="aaAr" inputmode="numeric" placeholder="예) 302 401 503"></textarea></div>' +
