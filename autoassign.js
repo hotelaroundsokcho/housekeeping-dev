@@ -433,14 +433,41 @@ function planAssignment(p) {
     } finally {
       hideLoad(); AA.busy = false;
     }
+    var fullPlan = AA.plan.plan.slice();
     var m = el('aaModal'); if (m) m.classList.remove('open');
     AA.plan = null; var out = el('aaOut'); if (out) out.innerHTML = '';
     try { await loadRooms(true); } catch (e) {}
+    /* 메이드 화면용 오늘 계획 저장. 실패해도 배정은 그대로 두고 경고만 한다 */
+    var planSaved = await saveDailyPlan(fullPlan, failed.concat(skipped));
     var ok = items.length - failed.length - skipped.length;
     var msg = '✅ ' + ok + '실 배정 완료';
     if (skipped.length) msg += ' · 이미 배정되어 건너뜀 ' + skipped.length + '실(' + skipped.join(', ') + ')';
     if (failed.length) msg += ' · ⚠ 실패 ' + failed.length + '실(' + failed.join(', ') + ') 다시 확인하세요';
+    if (!planSaved) msg += ' · ⚠ 메이드 화면 순서 저장 실패(배정은 완료)';
     toast(msg);
+  }
+
+  /* 계획 → DailyPlan 저장 항목. 배정 실패·건너뛴 객실은 빼고, 메이드별 순서를 1부터 다시 매긴다(빈 번호 방지).
+   * 순서가 없는 항목(오늘 근무자가 아닌 메이드의 기존 배정)은 order 0 = 태그만 표시. */
+  function buildPlanItems(plan, exclude) {
+    var ex = {}; (exclude || []).forEach(function (n) { ex[String(n)] = 1; });
+    var rows = (plan || []).filter(function (t) { return t && t.roomNo && !ex[String(t.roomNo)]; }).map(function (t) {
+      return { roomNo: String(t.roomNo), kind: t.kind, order: t.order > 0 ? t.order : 0, maid: String(t.maid || '') };
+    });
+    var byMaid = {};
+    rows.forEach(function (r) { if (r.order > 0) (byMaid[r.maid] = byMaid[r.maid] || []).push(r); });
+    Object.keys(byMaid).forEach(function (k) {
+      byMaid[k].sort(function (a, b) { return a.order - b.order; }).forEach(function (r, i) { r.order = i + 1; });
+    });
+    return rows;
+  }
+
+  async function saveDailyPlan(plan, exclude) {
+    try {
+      var items = buildPlanItems(plan, exclude);
+      var r = await api({ action: 'setDailyPlan', date: todayKst(), items: items });
+      return !!(r && r.ok);
+    } catch (e) { return false; }
   }
 
   function openAutoAssign() {
@@ -455,5 +482,5 @@ function planAssignment(p) {
   }
 
   window.openAutoAssign = openAutoAssign;
-  window.AutoAssign = { planAssignment: planAssignment, DEFAULT_MIN: DEFAULT_MIN, DEFAULT_WEIGHTS: DEFAULT_WEIGHTS };
+  window.AutoAssign = { planAssignment: planAssignment, buildPlanItems: buildPlanItems, DEFAULT_MIN: DEFAULT_MIN, DEFAULT_WEIGHTS: DEFAULT_WEIGHTS };
 })();
