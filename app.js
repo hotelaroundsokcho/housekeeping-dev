@@ -282,7 +282,7 @@ if(S.role==='maid'&&!MSTR[S.lang]){S.lang='';openLangPick();return;}
 applyLangUi();
 $('loginScreen').style.display='none';$('app').style.display='flex';$('app').dataset.role=S.role;
 $('headerSub').textContent=S.role==='admin'?'관리자('+S.name+')':S.name+' 님';
-['settingsBtn','maidSec','maidStatsSection','batchModeBtn'].forEach(id=>{
+['settingsBtn','maidSec','maidStatsSection','batchModeBtn','autoAssignBtn'].forEach(id=>{
 const el=$(id);if(el)el.style.display=S.role==='admin'?'block':'none';
 });
 const mpwBtn=$('maidPwBtn');if(mpwBtn)mpwBtn.style.display=S.role==='maid'?'block':'none';
